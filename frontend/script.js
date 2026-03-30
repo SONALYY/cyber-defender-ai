@@ -5,7 +5,7 @@ let difficulty = "hard";
 let playerScore = 0;
 let aiScore = 0;
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://cyber-defender-ai.onrender.com";
 
 const boardDiv = document.getElementById("board");
 const statusDiv = document.getElementById("status");
@@ -58,19 +58,37 @@ async function playerMove(i) {
   let result = checkWinner(board);
   if (result) return finishGame(result);
 
-  const res = await fetch(`${API_URL}/move`, {
-    method: "POST",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ board, difficulty })
-  });
+  // ✅ Show loading
+  statusDiv.innerText = "⏳ AI is thinking...";
 
-  const data = await res.json();
-  board[data.move] = "O";
+  try {
+    const res = await fetch(`${API_URL}/move`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({ board, difficulty })
+    });
+
+    const data = await res.json();
+
+    // ✅ Safety check
+    if (data.move !== undefined && board[data.move] === "") {
+      board[data.move] = "O";
+    }
+
+  } catch (error) {
+    console.error("Error:", error);
+    statusDiv.innerText = "⚠️ Error connecting to AI";
+    return;
+  }
 
   result = checkWinner(board);
   render(result?.combo || []);
 
-  if (result) finishGame(result);
+  if (result) {
+    finishGame(result);
+  } else {
+    statusDiv.innerText = "Your Move 🛡️";
+  }
 }
 
 function finishGame(result) {
