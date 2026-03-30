@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cyber Defender AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🛡️ Cyber Defender AI</h1>
+
+<h3 id="status">Game Started! Your Move 🛡️</h3>
+
+<select onchange="setDifficulty(this.value)">
+  <option value="easy">Easy</option>
+  <option value="hard" selected>Hard</option>
+</select>
+
+<h3>Score</h3>
+<p>You: <span id="playerScore">0</span> | AI: <span id="aiScore">0</span></p>
+
+<div id="board"></div>
+
+<button onclick="resetGame()">🔄 Restart Game</button>
+
+<script src="script.js"></script>
+</body>
+</html>
